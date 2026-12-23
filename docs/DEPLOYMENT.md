@@ -1,6 +1,6 @@
 # Azure deployment
 
-**Status:** The closed beta has run on Azure Container Apps in France Central since 2026-10-30. It serves `main` at `bf7d4b6`; [Checks on the deployed beta](#checks-on-the-deployed-beta) lists each deployment and what it added. Invited sessions can search real shops with the agent, plan and try looks on; everyone else sees the invite step. The pilot closes model calls at 2026-11-10 06:00 Vienna time. The purge job is scheduled to delete the pilot records at 2026-11-10 10:00 Vienna time, when the beta closes; it has not run on the real records yet.
+**Status:** The closed beta has ended and the site is offline. It ran on Azure Container Apps in France Central from 2026-10-30, last from `main` at `bf7d4b6`; [Checks on the deployed beta](#checks-on-the-deployed-beta) lists each deployment and what it added. The pilot ended on 2026-11-10. The Azure Free Trial that hosted it was not upgraded, and on 2026-12-23 Azure reported the subscription as disabled and the site did not answer. [Result of the deletion](#result-of-the-deletion) says what happened to the pilot's records. The rest of this document describes the deployment as it was during the pilot, and how to repeat it.
 
 This document holds, in order: the [deployed configuration](#deployed-configuration), [configuration and cost](#configuration-and-cost), [deleting the pilot records](#deleting-the-pilot-records), the [deployment procedure](#deployment-procedure), [rolling back](#rolling-back), [stopping the beta](#stopping-the-beta), [official references](#official-references) and the [checks on the deployed beta](#checks-on-the-deployed-beta).
 
@@ -8,7 +8,7 @@ This document holds, in order: the [deployed configuration](#deployed-configurat
 
 | Setting | Deployed value |
 | --- | --- |
-| URL | <https://fullaura-demo.blackbay-aaeee2c5.francecentral.azurecontainerapps.io> |
+| URL | `https://fullaura-demo.blackbay-aaeee2c5.francecentral.azurecontainerapps.io`, offline |
 | Subscription | `Azure subscription 1` (`cfc3a957-dd4c-4248-856b-2e17aa22df5f`), Free Trial, spending limit on |
 | Resource group | `rg-fullaura-demo` |
 | Region | France Central (`francecentral`) |
@@ -21,7 +21,7 @@ This document holds, in order: the [deployed configuration](#deployed-configurat
 | Beta | `FULLAURA_BETA_ENABLED=true`; 19 invite digests in the secret `invite-hashes` (10 for participants, 4 for the operator: the first, whose planning requests are used up, two added on 2026-10-31 for the T-08 acceptance and the demo video, and one added on 2026-11-02 for recording the video; and 5 added on 2026-11-02 for judges, not yet given to anyone); cookies signed with the secret `session-secret` |
 | Pilot window | `FULLAURA_PILOT_ENDS_AT=2026-11-10T06:00:00+01:00` and `FULLAURA_RECORDS_PURGE_AT=2026-11-10T10:00:00+01:00` ([D-82](DECISIONS.md#d-82-the-pilot-stays-open-through-the-hackathons-judging)) |
 | Budgets in the app | Planning $7.97 and images $2.91: the beta's $8 and $3, less the $0.023 and $0.09 spent outside the ledger on the checks of 2026-10-30 |
-| Pilot store | Storage account `stfullauradurnz5gu4z`, container `pilot`; shared keys and public blob access off; a lifecycle rule deletes each record 30 days after its last change. The app's and the purge job's identities each have Storage Blob Data Contributor on the container; the operator has Storage Blob Data Reader on the account. |
+| Pilot store | Storage account `stfullauradurnz5gu4z`, deleted on 2026-12-23, container `pilot`; shared keys and public blob access off; a lifecycle rule deletes each record 30 days after its last change. The app's and the purge job's identities each have Storage Blob Data Contributor on the container; the operator has Storage Blob Data Reader on the account. |
 | Purge job | `fullaura-demo-purge`, a scheduled Container Apps job in the same environment with a system-assigned identity: cron `0 9 9-15 11 *` in UTC, 0.25 vCPU / 0.5 GiB, 1800-second replica timeout, 3 retries, its own image, the purge job image below ([Deleting the pilot records](#deleting-the-pilot-records)) |
 | Planning model | `meta-models/muse-spark-open-1026` at `https://inference.baseten.co/v1`, key in the secret `baseten-api-key` |
 | Try-on model | `muse-image-1.0` in Standard mode, key in the secret `model-api-key` |
@@ -63,7 +63,7 @@ Provider usage is not included in the Azure estimate. Planning uses the hackatho
 
 The app keeps each browser session's checked plan in process memory, so it keeps one Uvicorn worker and one replica; a restart or a scale-down forgets the plans, and browsers restore them. Quotas, spending and feedback live in the pilot store and survive restarts. The store costs cents at this size; blob storage, transactions and Log Analytics ingestion are the only charges beyond Container Apps.
 
-The Free Trial ends about 2026-11-22 18:56 UTC: the subscription was created on 2026-10-23 at 18:57 UTC, the trial lasts 30 days, and the last billing record available on 2026-10-29 showed the credit expiring then. If the subscription is not upgraded, Azure disables its resources when the trial ends. The pilot ends on 2026-11-10, and the purge job deletes its records that day ([Deleting the pilot records](#deleting-the-pilot-records)), so the 30-day lifecycle rule, which would run into December, is only a backstop.
+The Free Trial was due to end about 2026-11-22 18:56 UTC: the subscription was created on 2026-10-23 at 18:57 UTC, the trial lasts 30 days, and the last billing record available on 2026-10-29 showed the credit expiring then. If the subscription is not upgraded, Azure disables its resources when the trial ends. The pilot was set to end on 2026-11-10, and the purge job to delete its records that day ([Deleting the pilot records](#deleting-the-pilot-records)), so the 30-day lifecycle rule, which would have run into December, was only a backstop.
 
 ## Deleting the pilot records
 
@@ -94,6 +94,8 @@ Change the pilot's end only by deploying the template again with a later `pilotE
 
 ### Checking the deletion
 
+This is the procedure planned for 2026-11-10, with the results a successful deletion would show. [Result of the deletion](#result-of-the-deletion) says what is known about that day.
+
 No alert watches the job, so the operator checks the deletion twice on 2026-11-10, with reminders set beforehand: at 10:15 Vienna time (09:15 UTC), when a first run that succeeded has finished, and at 10:45 (09:45 UTC), when a run that needed every retry has finished and its log has reached Log Analytics. Each check uses the operator's Storage Blob Data Reader role:
 
 1. The job succeeded: `az containerapp job execution list --name fullaura-demo-purge --resource-group rg-fullaura-demo --subscription <subscription ID> --output table` lists an execution of 2026-11-10 from about 09:00 UTC with status `Succeeded`, and its log line in `ContainerAppConsoleLogs_CL` reads `pilot records: <n> found, <n> deleted, 0 left`.
@@ -107,6 +109,14 @@ If an execution failed or any name other than the marker is listed:
 2. If it fails again, read its log line: `pilot records not deleted: ...` with exit 1 means the job could not reach the store, so check that the job's identity still has Storage Blob Data Contributor on the `pilot` container; exit 2 means a settings error, so compare the job's `FULLAURA_PILOT_ENDS_AT` and `FULLAURA_RECORDS_PURGE_AT` with the table above.
 3. If records still exist, delete them by hand: give the operator Storage Blob Data Contributor on the `pilot` container, run the `az storage blob delete-batch` command in [Stopping the beta](#stopping-the-beta), list the container again, and remove that role assignment. Deleting the marker with the records reopens no write, because the app also refuses every write from the purge time on ([D-50](DECISIONS.md#d-50-a-closure-marker-and-a-grace-period-keep-writes-from-outliving-the-purge)).
 4. Record in this file when the records were gone and how.
+
+### Result of the deletion
+
+The storage account `stfullauradurnz5gu4z`, with every record that could still be in it, was deleted on 2026-12-23 at about 13:08 UTC. Azure then answered that the account does not exist.
+
+This was done because nothing found in this repository shows whether the purge job removed every record on 2026-11-10. The commit that set the template back to zero replicas that day, `c7632f7`, says that it followed the deletion of the records, but no output of the checks above was found. On 2026-12-23 the checks could not be repeated: Azure had disabled the account and refused to list its contents, and the request for the job's runs failed with a server error ([D-97](DECISIONS.md#d-97-the-pilots-storage-account-is-deleted)).
+
+In some cases Azure can restore a deleted storage account within 14 days ([Recover a deleted storage account](https://learn.microsoft.com/en-us/azure/storage/common/storage-account-recover)), here until 2027-01-06. Do not restore this one.
 
 ## Deployment procedure
 

@@ -4,7 +4,7 @@ Writes the codes and their links to an ignored file for the operator, and the co
 digests, which are all the server needs, to a second file. Prints neither the codes nor the links.
 
     uv run --frozen python -m scripts.pilot_invites --count 10 \\
-        --base-url https://fullaura-demo.blackbay-aaeee2c5.francecentral.azurecontainerapps.io
+        --base-url https://example.com
 """
 
 from __future__ import annotations

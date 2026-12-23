@@ -1,6 +1,6 @@
 # Specification
 
-This file describes what the first version of FullAura does, the rules it keeps, and what it leaves out. The shopping agent, the catalog record format, a catalog of real product variants, the hard-constraint checks, planning with Muse Spark Open, and the closed beta exist. Invited people have an agent find real products in shops, or plan three looks from the catalog, keep and replace items and save a shopping list. They can try either result on their own photos as an experimental visualization. Hair and beard previews and photos of owned items are planned. The build order is in [TASKS.md](TASKS.md), and the reasons behind each choice are in [DECISIONS.md](DECISIONS.md).
+This file describes what the first version of FullAura does, the rules it keeps, and what it leaves out. The shopping agent, the catalog record format, a catalog of real product variants, the hard-constraint checks, planning with Muse Spark Open, and invite-only access for a closed beta exist. The hosted beta ended on 10 November 2026. Invited people have an agent find real products in shops, or plan three looks from the catalog, keep and replace items and save a shopping list. They can try either result on their own photos as an experimental visualization. Hair and beard previews and photos of owned items are planned. The build order is in [TASKS.md](TASKS.md), and the reasons behind each choice are in [DECISIONS.md](DECISIONS.md).
 
 ## What a person does
 
