@@ -1,5 +1,7 @@
 # Closed beta
 
+**The beta ended on 10 November 2026. The site is offline and invite links no longer work.** The storage account that held the pilot's records was deleted on 23 December 2026 ([Result of the deletion](DEPLOYMENT.md#result-of-the-deletion)). The rest of this page is kept as participants and the operator used it during the pilot.
+
 The closed beta lets a small group of invited people use FullAura on the deployed site: the shopping agent, three looks from the catalog, an experimental try-on on their own photos, keeping and replacing items, a shopping list, saved plans and feedback. It is an experiment for the author and friends. It does not complete the formal [feasibility test](FEASIBILITY.md) or show that real people find the product useful; their use of the beta is how those questions get answered. [DECISIONS.md](DECISIONS.md) records why it works this way (D-43 to D-46), and [DEPLOYMENT.md](DEPLOYMENT.md) records what is deployed.
 
 ## For participants

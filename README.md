@@ -4,7 +4,7 @@
 
 **Built with Muse Spark Open.**
 
-FullAura is a web app, in closed beta, that helps you choose clothes you can buy. Say what you need, and an agent searches three supported shops, Tom Tailor, Tchibo and Giesswein, for real products while code checks each price and stock on the shop's own page. Warmth, whether items go together and style stay the agent's judgment. It was built for the Meta Global AI Developer Hackathon ([what was built during the event](#built-during-the-hackathon)).
+FullAura is a web app that helps you choose clothes you can buy. Say what you need, and an agent searches three supported shops, Tom Tailor, Tchibo and Giesswein, for real products while code checks each price and stock on the shop's own page. Warmth, whether items go together and style stay the agent's judgment. It was built for the Meta Global AI Developer Hackathon ([what was built during the event](#built-during-the-hackathon)). Its hosted closed beta ended on 10 November 2026, so there is no live site.
 
 ![FullAura's page after a search: the request on the left, and on the right the total, what code checked, two Tom Tailor products with the agent's reasons, and the start of the try-on panel](docs/demo/call_result.png)
 
@@ -13,9 +13,8 @@ FullAura is a web app, in closed beta, that helps you choose clothes you can buy
 ## Try it
 
 - **Watch:** [the demo video](https://youtu.be/iHPLdXnKQ6w) was recorded on the deployed site on 4 November 2026.
-- **Without an invite:** [a recorded run](docs/DEMO.md) shows two searches and a try-on as they ran on the deployed site, with no live model calls.
-- **Without an invite or keys:** [click through the flow locally](#without-keys-on-scripted-data) on scripted data. No model or shop is called, so nothing it shows is model output.
-- **With an invite:** the [hosted closed beta](https://fullaura-demo.blackbay-aaeee2c5.francecentral.azurecontainerapps.io) needs an invite because each search and try-on is a paid model call ([docs/BETA.md](docs/BETA.md)).
+- **Read:** [a recorded run](docs/DEMO.md) shows two searches and a try-on as they ran on the deployed site, with no live model calls.
+- **Without keys:** [click through the flow locally](#without-keys-on-scripted-data) on scripted data. No model or shop is called, so nothing it shows is model output.
 - **With your own keys:** [run it locally](#run-locally). The interface and catalog load without keys, and model calls are charged to your keys.
 
 ## What it does
@@ -35,8 +34,8 @@ Every product links to its shop. FullAura calls three of Meta's models:
 
 ## Limits of the closed beta
 
-- Each invite has 8 planning requests and 12 try-ons, and a shared ledger stops model calls when the beta's $8 planning or $3 image budget is used up.
-- Model calls close at the end of the pilot, on 10 November 2026 at 06:00 Vienna time. At 10:00 that day a scheduled job deletes the pilot's records and the beta closes.
+- Each invite had 8 planning requests and 12 try-ons, and a shared ledger stopped model calls when the beta's $8 planning or $3 image budget was used up.
+- The beta ended on 10 November 2026. The storage account that held the pilot's records was deleted on 23 December 2026 ([how the records were deleted](docs/DEPLOYMENT.md#result-of-the-deletion)).
 - The try-on's formal [feasibility test](docs/FEASIBILITY.md) has not run yet, because it waits for its inputs, and hair and beard previews are planned and not implemented.
 
 ## Built during the hackathon
@@ -98,7 +97,7 @@ npm --prefix frontend run build
 uv run --frozen python -m scripts.e2e_server --port 8765 --design-mode off
 ```
 
-Open <http://127.0.0.1:8765/#invite=e2e-invite-code-not-for-production>. That code is a test value from `scripts/e2e_server.py`, which works only on this local server; the hosted beta refuses it.
+Open <http://127.0.0.1:8765/#invite=e2e-invite-code-not-for-production>. That code is a test value from `scripts/e2e_server.py`, which works only on this local server.
 
 ### Settings for local development
 
@@ -156,7 +155,7 @@ uv run --frozen python scripts/smoke_http.py
 - [Tasks in build order](docs/TASKS.md)
 - [Decision log](docs/DECISIONS.md)
 - [Closed beta for participants and the operator](docs/BETA.md)
-- [A recorded run, for people without an invite](docs/DEMO.md)
+- [A recorded run](docs/DEMO.md)
 - [Azure deployment](docs/DEPLOYMENT.md)
 - [Data and asset provenance](docs/DATA.md)
 - [Planning evaluation protocol](docs/EVALUATION.md)

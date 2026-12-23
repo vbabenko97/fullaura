@@ -2,7 +2,7 @@
 
 **Recorded run, 2 November 2026. No live model calls.**
 
-This page shows what the deployed site answered to two real requests, so that you can see the product without an invite. Nothing here runs: it is a record of that day, and [Try it live](#try-it-live) says how to run FullAura. The person in the try-on is a synthetic persona generated with Muse Image. Prices and stock are the shops' on that day and may have changed since.
+This page shows what the deployed site answered to two real requests, so that you can see the product without running it. Nothing here runs: it is a record of that day, and [Try it live](#try-it-live) says how to run FullAura. The person in the try-on is a synthetic persona generated with Muse Image. Prices and stock are the shops' on that day and may have changed since.
 
 ## Something smart for a video call
 
@@ -65,6 +65,6 @@ A recording does not show that the models or the shops answer today. A new searc
 
 ## Try it live
 
-The [deployed site](https://fullaura-demo.blackbay-aaeee2c5.francecentral.azurecontainerapps.io) is a closed beta that needs an invite, because each search and try-on is a paid model call.
+The hosted closed beta ended on 10 November 2026, so there is no live site.
 
-You can also run FullAura with your own keys, as [Run locally](../README.md#run-locally) in the README describes. The shopping agent and the try-on need `MODEL_API_KEY` for Meta's API, and the catalog mode needs `BASETEN_API_KEY`. The calls are charged to those keys.
+You can run FullAura with your own keys, as [Run locally](../README.md#run-locally) in the README describes. The shopping agent and the try-on need `MODEL_API_KEY` for Meta's API, and the catalog mode needs `BASETEN_API_KEY`. The calls are charged to those keys.

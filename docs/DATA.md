@@ -24,6 +24,8 @@ One monotonic 120-second deadline covers the multipart upload, provider attempts
 
 ## Pilot records
 
+The closed beta has ended, and the storage account that held these records was deleted on 2026-12-23 ([Result of the deletion](DEPLOYMENT.md#result-of-the-deletion)). This section describes what the beta kept while it ran.
+
 The closed beta keeps a few records in a private Azure Blob Storage container that only the app's managed identity and the operator can read ([D-43](DECISIONS.md#d-43-an-invite-only-beta-replaces-the-anonymous-demo)): for each invite, when it confirmed age 18 or older and agreed to the photo notice, its request counts and the IDs of its feedback; the shared spending ledger; a record of each model call with its kind, outcome, reserved and actual cost and times; and the feedback answers, including what a participant noticed in a try-on when they choose to say.
 
 A call record written by a revision with [D-52](DECISIONS.md#d-52-a-call-record-keeps-its-outcome-apart-from-its-cost-and-the-pilot-report-counts-invites) keeps the outcome, such as a timeout or a cancelled try-on, apart from whether the cost is known, and an invite's record also counts the planning requests that no plan could meet, by the rules that ruled them out, with the random operation IDs of the last 20 so that a repeat counts once. A record written by an earlier revision, including one still running while a deployment overlaps, has neither; if its cost was unknown it says only "unknown" and not what happened ([D-52](DECISIONS.md#d-52-a-call-record-keeps-its-outcome-apart-from-its-cost-and-the-pilot-report-counts-invites)).
