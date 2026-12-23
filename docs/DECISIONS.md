@@ -768,5 +768,5 @@ Each decision has a number that is never reused and a status: accepted, proposed
 - **Date:** 2026-12-23
 - **Status:** accepted by the author on 2026-12-23
 - **Decision:** The storage account that held the pilot's records is deleted as a whole. The other Azure resources stay as they are, offline.
-- **Reason:** Participants were told that their records would be deleted on 10 November 2026. The output of the checks on that day was not kept, and the author was not sure of the result. The Free Trial had ended by then, so Azure had disabled the account and nobody could list or delete single records.
+- **Reason:** Participants were told that their records would be deleted on 10 November 2026. On 2026-12-23 no output of that day's checks was found in the repository, and the author was not sure of the result. The subscription, whose Free Trial was due to end about 2026-11-22, was disabled when it was looked at on 2026-12-23, and the storage account with it, so its records could not be listed or deleted one by one.
 - **Consequences:** No pilot record remains to report on, so `scripts/pilot_report.py` has nothing to read. A new deployment from `infra/azure/main.bicep` creates a new, empty account. [DEPLOYMENT.md](DEPLOYMENT.md#result-of-the-deletion) records the time and what is known about the purge job's run.

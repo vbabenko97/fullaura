@@ -63,7 +63,7 @@ Provider usage is not included in the Azure estimate. Planning uses the hackatho
 
 The app keeps each browser session's checked plan in process memory, so it keeps one Uvicorn worker and one replica; a restart or a scale-down forgets the plans, and browsers restore them. Quotas, spending and feedback live in the pilot store and survive restarts. The store costs cents at this size; blob storage, transactions and Log Analytics ingestion are the only charges beyond Container Apps.
 
-The Free Trial was due to end about 2026-11-22 18:56 UTC: the subscription was created on 2026-10-23 at 18:57 UTC, the trial lasts 30 days, and the last billing record available on 2026-10-29 showed the credit expiring then. If the subscription is not upgraded, Azure disables its resources when the trial ends. The pilot ends on 2026-11-10, and the purge job deletes its records that day ([Deleting the pilot records](#deleting-the-pilot-records)), so the 30-day lifecycle rule, which would run into December, is only a backstop.
+The Free Trial was due to end about 2026-11-22 18:56 UTC: the subscription was created on 2026-10-23 at 18:57 UTC, the trial lasts 30 days, and the last billing record available on 2026-10-29 showed the credit expiring then. If the subscription is not upgraded, Azure disables its resources when the trial ends. The pilot was set to end on 2026-11-10, and the purge job to delete its records that day ([Deleting the pilot records](#deleting-the-pilot-records)), so the 30-day lifecycle rule, which would have run into December, was only a backstop.
 
 ## Deleting the pilot records
 
@@ -94,6 +94,8 @@ Change the pilot's end only by deploying the template again with a later `pilotE
 
 ### Checking the deletion
 
+This is the procedure planned for 2026-11-10, with the results a successful deletion would show. [Result of the deletion](#result-of-the-deletion) says what is known about that day.
+
 No alert watches the job, so the operator checks the deletion twice on 2026-11-10, with reminders set beforehand: at 10:15 Vienna time (09:15 UTC), when a first run that succeeded has finished, and at 10:45 (09:45 UTC), when a run that needed every retry has finished and its log has reached Log Analytics. Each check uses the operator's Storage Blob Data Reader role:
 
 1. The job succeeded: `az containerapp job execution list --name fullaura-demo-purge --resource-group rg-fullaura-demo --subscription <subscription ID> --output table` lists an execution of 2026-11-10 from about 09:00 UTC with status `Succeeded`, and its log line in `ContainerAppConsoleLogs_CL` reads `pilot records: <n> found, <n> deleted, 0 left`.
@@ -112,7 +114,7 @@ If an execution failed or any name other than the marker is listed:
 
 The storage account `stfullauradurnz5gu4z`, with every record that could still be in it, was deleted on 2026-12-23 at about 13:08 UTC. Azure then answered that the account does not exist.
 
-This was done because nothing recorded proves that the purge job had removed every record on 2026-11-10. The commit that set the template back to zero replicas that day, `c7632f7`, says that it followed the deletion of the records, but the output of the checks above was not kept. On 2026-12-23 the checks could not be repeated, because Azure had disabled the account together with the subscription and refused to list its contents ([D-97](DECISIONS.md#d-97-the-pilots-storage-account-is-deleted)).
+This was done because nothing found in this repository shows whether the purge job removed every record on 2026-11-10. The commit that set the template back to zero replicas that day, `c7632f7`, says that it followed the deletion of the records, but no output of the checks above was found. On 2026-12-23 the checks could not be repeated: Azure had disabled the account and refused to list its contents, and the request for the job's runs failed with a server error ([D-97](DECISIONS.md#d-97-the-pilots-storage-account-is-deleted)).
 
 In some cases Azure can restore a deleted storage account within 14 days ([Recover a deleted storage account](https://learn.microsoft.com/en-us/azure/storage/common/storage-account-recover)), here until 2027-01-06. Do not restore this one.
 
